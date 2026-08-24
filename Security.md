@@ -1,6 +1,6 @@
 # Security
 
-This page states the threat model plainly, what has been defended, and what is honestly still open. The project audits itself and files every finding as a public GitHub issue — the current register is [the `security` label](https://github.com/nathanpond/n8PDF/issues?q=is%3Aissue+label%3Asecurity), open and closed alike. Nothing on this page is softened: a converter that reads other people's files is a parser exposed to hostile input, and pretending otherwise would be the real vulnerability.
+This page states the threat model plainly, what has been defended, and where the register stands. The project audits itself and files every finding as a public GitHub issue — the register is [the `security` label](https://github.com/nathanpond/n8PDF/issues?q=is%3Aissue+label%3Asecurity), open and closed alike. As of August 2026 **every finding in that register is closed** — over a hundred of them, each with the attack built as a test — and a deterministic fuzzer now runs on every push. Nothing on this page is softened in either direction: a converter that reads other people's files is a parser exposed to hostile input, and a cleared register is a statement about the attacks that were found, not a proof that none remain.
 
 ## The attack vector
 
@@ -29,36 +29,42 @@ An image declares its own size in its header, and decoders allocate from what it
 
 ### The net under the decoders
 
-The audit reproduced crafted files of a few dozen bytes escaping the decoders' own error handling with runtime exceptions — index-out-of-range, overflow, divide-by-zero and the like — that flew straight out of the public API. The conversion-level net now catches exactly the types the audit reproduced, so **a malformed image costs its own placement, not the conversion** ([#180](https://github.com/nathanpond/n8PDF/pull/180)). `OutOfMemoryException` is deliberately *not* caught — that one means the process is in trouble, and hiding it helps nobody. The net is the net, not the holes: each underlying validation gap stays filed as its own issue with its own fix and decoder-level regression test.
+The audit reproduced crafted files of a few dozen bytes escaping the decoders' own error handling with runtime exceptions — index-out-of-range, overflow, divide-by-zero and the like — that flew straight out of the public API. The conversion-level net now catches exactly the types the audit reproduced, so **a malformed image costs its own placement, not the conversion** ([#180](https://github.com/nathanpond/n8PDF/pull/180)). `OutOfMemoryException` is deliberately *not* caught — that one means the process is in trouble, and hiding it helps nobody. The net is the net, not the holes: each underlying validation gap was filed as its own issue and closed with its own fix and decoder-level regression test.
 
 ### Fonts
 
 - **Embedded fonts are bounded** by `PackageLimits.MaximumFontBytes`; a face that will not parse is left out and the conversion proceeds in substitutes, exactly as if it had not been carried. Registering a face into a `FontLibrary` validates it (`FontFormatException`).
 - The SFNT table directory **clamps declared table lengths to what is actually in the file** — a malformed face can no longer declare a two-gigabyte table and be believed.
-- When embedded fonts landed, the whole of `Fonts/` was re-audited as an untrusted-input surface ([#171](https://github.com/nathanpond/n8PDF/issues/171)); its findings are filed individually (see below).
+- When embedded fonts landed, the whole of `Fonts/` was re-audited as an untrusted-input surface ([#171](https://github.com/nathanpond/n8PDF/issues/171)); its findings were filed individually and are all closed (see below).
 
 ### Everything else that reads
 
-Every attack-shaped finding — however small — is filed with a reproduction, a severity, and a statement of **what a hostile `.docx` gets out of it**. Two critical findings (unbounded recursion in nested-TIFF-in-JPEG strips, and an EMF+ image recursing back into the image reader — each a `StackOverflowException` that kills the process) were fixed the way everything here is fixed: with the attack built as a test.
+Every attack-shaped finding — however small — was filed with a reproduction, a severity, and a statement of **what a hostile `.docx` gets out of it**, then worked in severity order until the register was empty. The full sweep closed:
 
-## What is honestly still open
-
-The register is public and this summary will age; [the live `security` label](https://github.com/nathanpond/n8PDF/issues?q=is%3Aissue+label%3Asecurity+is%3Aopen) is the truth. As of August 2026, roughly **eighty open findings**, almost all denial-of-service-shaped, concentrated in:
-
-- **Image decoders** (the largest group, tracked under hardening epics [#49](https://github.com/nathanpond/n8PDF/issues/49)–[#56](https://github.com/nathanpond/n8PDF/issues/56)): unvalidated counts used as allocation sizes, `int` overflow slipping past bounds checks, uncaught exceptions from malformed streams, and per-decoder gaps in TIFF, BMP, GIF, PNG, JPEG, CCITT and EMF/EMF+. The conversion-level net (above) stops these aborting a conversion; the memory- and CPU-exhaustion holes remain until each is individually closed.
-- **Parsers and layout**: unbounded recursion in nested tables, text boxes, equation markup and inline wrappers (stack overflow kills the process — [#143](https://github.com/nathanpond/n8PDF/issues/143)–[#146](https://github.com/nathanpond/n8PDF/issues/146)); unbounded allocations from hostile counts (`w:cols/@num`, `gridSpan` autofit arrays, chart point counts, a list label built from an unbounded `w:start` — [#147](https://github.com/nathanpond/n8PDF/issues/147), [#152](https://github.com/nathanpond/n8PDF/issues/152)–[#155](https://github.com/nathanpond/n8PDF/issues/155)); `NaN` reaching the PDF content stream ([#156](https://github.com/nathanpond/n8PDF/issues/156)).
+- **Image decoders** (the largest group, hardening epics [#49](https://github.com/nathanpond/n8PDF/issues/49)–[#56](https://github.com/nathanpond/n8PDF/issues/56)): unvalidated counts used as allocation sizes, `int` overflow slipping past bounds checks, uncaught exceptions from malformed streams, and per-decoder gaps in TIFF, BMP, GIF, PNG, JPEG, CCITT and EMF/EMF+ — each closed with the crafted input committed as a regression test.
+- **Parsers and layout**: unbounded recursion in nested tables, text boxes, equation markup and inline wrappers — the stack overflows that kill a .NET process outright ([#143](https://github.com/nathanpond/n8PDF/issues/143)–[#146](https://github.com/nathanpond/n8PDF/issues/146)); unbounded allocations from hostile counts (`w:cols/@num`, `gridSpan` autofit arrays, chart point counts, a list label built from an unbounded `w:start` — [#147](https://github.com/nathanpond/n8PDF/issues/147), [#152](https://github.com/nathanpond/n8PDF/issues/152)–[#155](https://github.com/nathanpond/n8PDF/issues/155)); `NaN` reaching the PDF content stream ([#156](https://github.com/nathanpond/n8PDF/issues/156)).
 - **Fonts**: unbounded glyph-buffer growth in shaping, `cmap` subtables that hang or OOM, `ttcf` headers that pre-allocate gigabytes, raw unchecked table accessors ([#157](https://github.com/nathanpond/n8PDF/issues/157)–[#159](https://github.com/nathanpond/n8PDF/issues/159), [#181](https://github.com/nathanpond/n8PDF/issues/181)–[#186](https://github.com/nathanpond/n8PDF/issues/186)).
-- **The XML DOM**: `ReadPartAsXml` builds an `XDocument` bounded only by the byte cap, so a small compressed part can amplify to roughly 2 GB of managed heap ([#149](https://github.com/nathanpond/n8PDF/issues/149)).
-- **No fuzzing yet.** One hang test is the whole of the malformed-input corpus; a real fuzzing setup is filed and blocked on the hardening epics ([#71](https://github.com/nathanpond/n8PDF/issues/71)).
+- **The XML DOM**: `ReadPartAsXml` no longer amplifies a small compressed part into gigabytes of managed heap ([#149](https://github.com/nathanpond/n8PDF/issues/149)).
+- **Crafted-input quadratic scans and hang loops** — the CPU-exhaustion counterparts of the allocation findings — closed in the same severity-ordered sweep, down through the lows.
+
+### The fuzzer the hardening was building toward
+
+With the catalogued findings closed, the fuzzing issue ([#71](https://github.com/nathanpond/n8PDF/issues/71)) unblocked and landed as `FuzzTests`: a **deterministic mutation fuzzer over both untrusted entry points** — `ImageReader.TryRead` and `Converter.Convert` — seeded from valid images in every supported format, a real document, and the crafted hostile corpus the hardening built. The oracle is the contract the hardening established: a malformed image returns null rather than throwing or hanging; a malformed document throws only documented exception types, never a raw runtime crash; each input runs on a time-bounded thread so a hang fails as a stuck join. It is deterministic and sub-second (thousands of mutated images and hundreds of mutated documents per run), so it runs on **every push** inside the normal suite; a by-hand deep run just raises the iteration counts. Any future input that escapes the oracle gets committed as a seed and filed as a defect.
+
+## Where the register stands
+
+[The live `security` label](https://github.com/nathanpond/n8PDF/issues?q=is%3Aissue+label%3Asecurity+is%3Aopen) is the truth when this page and it disagree. As of August 2026 it is **empty**: all 107 filed findings are closed — from the two criticals (crafted documents killing the process via stack overflow) through the highs (memory exhaustion, hangs), the mediums (aborted conversions, malformed output) and down through the lows — every severity label in the tracker now sits only on closed issues.
+
+Closed does not mean finished. What "closed" claims is precisely this: every attack the project's own audits found has a fix and a test that builds the attack. It does not claim nobody will find another — the fuzzer hunts for exactly that, and the next planned layer is static analysis in CI (Semgrep, with custom threat-model rules — epic [#228](https://github.com/nathanpond/n8PDF/issues/228)).
 
 ## Guidance for callers
 
-Until the hardening epics close, treat conversion of untrusted documents as what it is — untrusted-input processing:
+Treat conversion of untrusted documents as what it is — untrusted-input processing — cleared register or not:
 
 1. **Always set `Limits`** to the smallest bounds your documents genuinely need, and catch `PackageTooLargeException`.
-2. **Isolate hostile input.** For a service converting documents from the public, run conversions in a worker process with an OS-level memory cap and a timeout, so an OOM, hang or stack overflow costs a worker rather than the service. This is sound advice for *any* document converter; it is stated here because this one tells you honestly why.
-3. **A broken picture, chart or embedded font costs its own placement, not the conversion** — expect documents to convert with pieces missing rather than fail, and decide whether that is acceptable for your use.
-4. **Watch the register.** The open issues state exactly what a hostile document can currently get; whether that risk is acceptable is your call to make with real information, which is the point of keeping the register public.
+2. **Isolate hostile input.** For a service converting documents from the public, run conversions in a worker process with an OS-level memory cap and a timeout, so a failure nobody has found yet costs a worker rather than the service. This is sound advice for *any* document converter, and a cleared register does not retire it — defence in depth is for the attacks not yet catalogued.
+3. **A broken picture, chart or embedded font costs its own placement, not the conversion** — expect malformed documents to convert with pieces missing rather than fail, and decide whether that is acceptable for your use.
+4. **Watch the register.** If a finding is filed tomorrow, the open `security` label is where it will appear; whether the risk is acceptable is your call to make with real information, which is the point of keeping the register public.
 
 ## Reporting
 

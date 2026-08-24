@@ -31,7 +31,7 @@ These are places where the output differs from Word's on purpose, or where the d
 
 - **Not yet on NuGet** ([#61](https://github.com/nathanpond/n8PDF/issues/61)): the release pipeline exists, has never run for real, and has no API key. Until it does, none of the rest reaches anybody — it is the gap with a claim to going first.
 - **The full Word comparison runs on one machine.** 46 of the 143 comparison fixtures are set in faces Word brings with it; hosted CI skips those and says so out loud. See [[Validation]] before trusting a green hosted CI on anything touching font selection or metrics.
-- **Security hardening is in progress**, with an open register — see [[Security]] for the honest list, including the absence of a fuzzing corpus ([#71](https://github.com/nathanpond/n8PDF/issues/71)).
+- **Static analysis is not in CI yet.** The audit register of security findings is fully closed and a deterministic fuzzer runs on every push ([[Security]]); the planned next layer — Semgrep with custom threat-model rules, advisory first and then blocking — is an open epic ([#228](https://github.com/nathanpond/n8PDF/issues/228)).
 
 ## The live list
 

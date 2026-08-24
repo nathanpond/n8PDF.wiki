@@ -11,6 +11,8 @@ Cheapest and most diagnostic first:
 3. **Reference comparison** — against PDFs exported from Word into `Fixtures/Reference/`, named after the fixtures. This is the only tier that can say *we match Word*. Every fixture is **required** to have a reference: a missing one fails rather than skips, because a skipped comparison is indistinguishable from a passing one. Both PDFs go through one content-stream parser and are compared line by line in points; `Fidelity_report` writes the full table to `artifacts/test-output/fidelity-report.txt`.
 4. **Structural validation** — `qpdf --check` over every converted fixture, verifying the hand-rolled cross-reference table, stream lengths and object graph. A tolerant viewer renders a structurally broken PDF perfectly well; this catches what eyeballing cannot.
 
+Alongside the tiers, **a deterministic mutation fuzzer** (`FuzzTests`, [#71](https://github.com/nathanpond/n8PDF/issues/71)) runs in the normal suite on every push: thousands of mutated images and hundreds of mutated documents through the two untrusted entry points, seeded from valid files and the crafted hostile corpus the security hardening built, each on a time-bounded thread. Its oracle is the hostile-input contract ([[Security]]): no raw runtime crash, no hang, malformed pieces costing their placement rather than the conversion. It is deterministic — fixed seed, generated corpus — so it needs none of Word's faces and passes identically everywhere; a by-hand deep run just raises the iteration counts.
+
 ## The three second opinions
 
 Each is an independent implementation sharing **nothing** with this one:

@@ -1,6 +1,6 @@
 # n8PDF
 
-> ⚠️ **Alpha software.** n8PDF is in alpha testing: do not use it in production, and do not use it with user-supplied `.docx` files until more testing is complete. See [[Prerelease Considerations]].
+> ⚠️ **Alpha software.** n8PDF is in alpha testing: do not use it in production. The security register from the project's own audits is now fully closed and a fuzzer runs on every push, but nothing has shipped yet — see [[Prerelease Considerations]].
 
 **n8PDF converts `.docx` to PDF, written from scratch.** No third-party DOCX or PDF library, no headless Word, no LibreOffice, no browser engine, no sidecar service or container. A consumer adds one assembly reference and calls one method:
 
@@ -16,11 +16,11 @@ What sets it apart is *how* it matches Word: every layout rule that could not be
 
 | Page | What it covers |
 |---|---|
-| [[Prerelease Considerations]] | ⚠️ Alpha status: why not production, and why not user-supplied documents yet |
+| [[Prerelease Considerations]] | ⚠️ Alpha status: why not production yet, and the posture for untrusted documents |
 | [[Installation]] | Requirements, getting the library, your first conversion, the options |
 | [[The API]] | The eight public types — the whole of what a version promises |
 | [[Promises]] | Zero dependencies, the frozen surface, warnings-as-errors, deterministic output |
-| [[Security]] | The attack surface of reading hostile documents — what is defended, what is honestly still open |
+| [[Security]] | The attack surface of reading hostile documents — what is defended, and how the audit register was closed |
 | [[Functionality]] | Everything the converter implements today |
 | [[Known Gaps]] | What does not work, what is approximated, and what was declined by decision |
 | [[Architecture]] | The one-way pipeline from ZIP to PDF, and the directory map |
@@ -34,4 +34,4 @@ What sets it apart is *how* it matches Word: every layout rule that could not be
 - **License:** MIT
 - **Target:** .NET 10 (`net10.0`), one shipping library
 - **Package:** `n8PDF` — the release pipeline exists and packs on every release tag, but the package has not yet been published to NuGet ([#61](https://github.com/nathanpond/n8PDF/issues/61)); until then, build from source ([[Installation]])
-- **Backlog:** lives entirely in [GitHub Issues](https://github.com/nathanpond/n8PDF/issues), including an open, honest register of security findings from the project's own audits ([[Security]])
+- **Backlog:** lives entirely in [GitHub Issues](https://github.com/nathanpond/n8PDF/issues). The security register from the project's own audits — over a hundred findings — is **fully closed**, each fix carrying its attack as a test ([[Security]]); what remains open is chart features, static-analysis CI, and the NuGet release

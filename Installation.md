@@ -84,7 +84,7 @@ Registering a file that is not a font throws `FontFormatException`. Keep and reu
 
 ### Converting documents you did not write
 
-> ⚠️ While n8PDF is in alpha, **do not convert user-supplied documents at all** — see [[Prerelease Considerations]]. The limits below are for defence in depth over trusted input, not a licence to accept hostile files.
+> ⚠️ n8PDF is still alpha — unreleased and unexposed to the wild. The audit register of hostile-input findings is fully closed and fuzz-guarded ([[Security]]), but for genuinely untrusted sources, pair the limits below with process isolation as [[Prerelease Considerations]] describes.
 
 A `.docx` from an untrusted source is attacker-controlled input. Set `Limits` and catch `PackageTooLargeException`:
 
@@ -111,7 +111,7 @@ catch (PackageTooLargeException)
 }
 ```
 
-Read [[Security]] before putting untrusted documents through any converter, this one included — it states plainly what is defended and what is still open.
+Read [[Security]] before putting untrusted documents through any converter, this one included — it states plainly what is defended, how the register was closed, and why isolation is still the right posture.
 
 ### Mail merge
 
