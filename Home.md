@@ -1,5 +1,7 @@
 # n8PDF
 
+> ⚠️ **Alpha software.** n8PDF is in alpha testing: do not use it in production, and do not use it with user-supplied `.docx` files until more testing is complete. See [[Prerelease Considerations]].
+
 **n8PDF converts `.docx` to PDF, written from scratch.** No third-party DOCX or PDF library, no headless Word, no LibreOffice, no browser engine, no sidecar service or container. A consumer adds one assembly reference and calls one method:
 
 ```csharp
@@ -14,6 +16,7 @@ What sets it apart is *how* it matches Word: every layout rule that could not be
 
 | Page | What it covers |
 |---|---|
+| [[Prerelease Considerations]] | ⚠️ Alpha status: why not production, and why not user-supplied documents yet |
 | [[Installation]] | Requirements, getting the library, your first conversion, the options |
 | [[The API]] | The eight public types — the whole of what a version promises |
 | [[Promises]] | Zero dependencies, the frozen surface, warnings-as-errors, deterministic output |

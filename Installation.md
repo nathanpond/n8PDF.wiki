@@ -84,6 +84,8 @@ Registering a file that is not a font throws `FontFormatException`. Keep and reu
 
 ### Converting documents you did not write
 
+> ⚠️ While n8PDF is in alpha, **do not convert user-supplied documents at all** — see [[Prerelease Considerations]]. The limits below are for defence in depth over trusted input, not a licence to accept hostile files.
+
 A `.docx` from an untrusted source is attacker-controlled input. Set `Limits` and catch `PackageTooLargeException`:
 
 ```csharp
