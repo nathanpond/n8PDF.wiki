@@ -18,5 +18,6 @@
 - [[Validation]]
 
 *Contributing*
+- [[Reporting Bugs]]
 - [[Developers]]
 - [Issues](https://github.com/nathanpond/n8PDF/issues)

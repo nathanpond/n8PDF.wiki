@@ -26,6 +26,7 @@ What sets it apart is *how* it matches Word: every layout rule that could not be
 | [[Architecture]] | The one-way pipeline from ZIP to PDF, and the directory map |
 | [[Matching Word]] | The fidelity method: measuring Word rather than trusting the spec |
 | [[Validation]] | The four test tiers, the three independent external checkers, and what runs where |
+| [[Reporting Bugs]] | Filing an issue, the minimal reproducing `.docx`, and the label/severity vocabulary |
 | [[Developers]] | Cloning, building, testing, the invariants, and how to submit a PR |
 
 ## Status

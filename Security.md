@@ -62,4 +62,4 @@ Until the hardening epics close, treat conversion of untrusted documents as what
 
 ## Reporting
 
-Findings are tracked openly as GitHub issues labelled `security` with a severity (`sev:critical` through `sev:low`). If you find something, an issue with a reproduction is the fastest path; each parser/decoder finding should state what a hostile `.docx` gets out of it, because that framing is what the register is organised around.
+Findings are tracked openly as GitHub issues labelled `security` with a severity (`sev:critical` through `sev:low` — defined on [[Reporting Bugs]]). If you find something, an issue with a reproduction is the fastest path — ideally the smallest crafted `.docx` that demonstrates it; each parser/decoder finding should state what a hostile `.docx` gets out of it, because that framing is what the register is organised around.

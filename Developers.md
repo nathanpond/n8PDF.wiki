@@ -57,7 +57,7 @@ On `nathanpond/n8PDF` — not memory files, not README sections, not TODO commen
 - Source: `security`, `audit`, `tech-debt`, `needs-triage`, `blocked`, `epic`, `documentation`
 - Kind: `feature` — a capability that does not exist yet, as against a defect in one that does; it carries no severity
 
-**Filing:** search first (`gh issue list --state all --search "…"`); a matching open issue gets a comment, a matching closed one gets reopened. One finding per issue. The body says what, where (`path:lines`), why it matters, reproduction, suggested fix — and for parser/decoder findings, what a hostile `.docx` gets out of it.
+**Filing:** search first (`gh issue list --state all --search "…"`); a matching open issue gets a comment, a matching closed one gets reopened. One finding per issue. The body says what, where (`path:lines`), why it matters, reproduction, suggested fix — and for parser/decoder findings, what a hostile `.docx` gets out of it. Full filing guidance, including the minimal-reproducing-document ask and the severity definitions, is on [[Reporting Bugs]].
 
 ## Working an issue
 
