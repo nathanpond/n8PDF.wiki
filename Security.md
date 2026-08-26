@@ -1,6 +1,8 @@
 # Security
 
-This page states the threat model plainly, what has been defended, and where the register stands. The project audits itself and files every finding as a public GitHub issue — the register is [the `security` label](https://github.com/nathanpond/n8PDF/issues?q=is%3Aissue+label%3Asecurity), open and closed alike. As of August 2026 **every finding in that register is closed** — over a hundred of them, each with the attack built as a test — and a deterministic fuzzer now runs on every push. Nothing on this page is softened in either direction: a converter that reads other people's files is a parser exposed to hostile input, and a cleared register is a statement about the attacks that were found, not a proof that none remain.
+This page tells the story of what has been defended and where the register stands. The trust boundary it is all measured against — the trusted and attacker-controlled surfaces, the sinks, and the availability-not-RCE guarantee — is set out as a structured **[[Threat Model]]**, which is the artifact a "is this a security bug?" call is judged against. A suspected vulnerability is **reported privately**, per **[SECURITY.md](https://github.com/nathanpond/n8PDF/blob/main/SECURITY.md)** — not as a public issue.
+
+The project audits itself and files every finding as a public GitHub issue — the register is [the `security` label](https://github.com/nathanpond/n8PDF/issues?q=is%3Aissue+label%3Asecurity), open and closed alike. As of August 2026 **every finding in that register is closed** — over a hundred of them, each with the attack built as a test — and a deterministic fuzzer now runs on every push. Nothing on this page is softened in either direction: a converter that reads other people's files is a parser exposed to hostile input, and a cleared register is a statement about the attacks that were found, not a proof that none remain.
 
 ## The attack vector
 
@@ -68,4 +70,14 @@ Treat conversion of untrusted documents as what it is — untrusted-input proces
 
 ## Reporting
 
-Findings are tracked openly as GitHub issues labelled `security` with a severity (`sev:critical` through `sev:low` — defined on [[Reporting Bugs]]). If you find something, an issue with a reproduction is the fastest path — ideally the smallest crafted `.docx` that demonstrates it; each parser/decoder finding should state what a hostile `.docx` gets out of it, because that framing is what the register is organised around.
+**A suspected vulnerability is reported privately, not as a public issue.** Use GitHub's private
+vulnerability reporting — the **Report a vulnerability** button under the repository's **Security**
+tab — which opens a private advisory. [SECURITY.md](https://github.com/nathanpond/n8PDF/blob/main/SECURITY.md)
+sets out the process, the response targets, and what to include; the [[Threat Model]] is what an
+accepted-or-declined call is measured against. A public reproduction is a working exploit handed to
+everyone, so the crafted `.docx` goes in the private advisory, not a public issue.
+
+The **closed** register, by contrast, is deliberately public: findings the project's own audits
+already fixed are tracked as GitHub issues labelled `security` with a severity (`sev:critical`
+through `sev:low` — defined on [[Reporting Bugs]]), each with the attack built as a test. Non-security
+bugs — fidelity, a missing feature, a wrong layout — are ordinary public issues; see [[Reporting Bugs]].

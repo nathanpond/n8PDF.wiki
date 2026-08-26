@@ -35,7 +35,7 @@ Two cautions:
 
 For **fidelity bugs** — output that renders, but not where Word puts it — also attach what Word produces for the same document (an exported PDF or a screenshot), and say which Word (platform and version) and which fonts are involved. Fidelity work is measurement, and Word's own output is the reference everything is compared against.
 
-For **crashes, hangs or memory exhaustion**, include the exception and stack trace (or "hangs after N seconds / grows past N GB"), and note that these are security-relevant even when found by accident — a document that crashes the converter by mistake is a document someone can craft on purpose.
+For **crashes, hangs or memory exhaustion**, include the exception and stack trace (or "hangs after N seconds / grows past N GB"). These are **security-relevant even when found by accident** — a document that crashes the converter by mistake is a document someone can craft on purpose — so **report them privately, not as a public issue**: use the **Report a vulnerability** button under the repository's **Security** tab. See [SECURITY.md](https://github.com/nathanpond/n8PDF/blob/main/SECURITY.md) for the process and the [[Threat Model]] for what counts.
 
 ## Labels
 

@@ -7,6 +7,7 @@
 - [[The API]]
 - [[Promises]]
 - [[Security]]
+- [[Threat Model]]
 
 *What it does*
 - [[Functionality]]
