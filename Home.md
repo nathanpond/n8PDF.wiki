@@ -33,5 +33,5 @@ What sets it apart is *how* it matches Word: every layout rule that could not be
 
 - **License:** MIT
 - **Target:** .NET 10 (`net10.0`), one shipping library
-- **Package:** `n8PDF` — the release pipeline exists and packs on every release tag, but the package has not yet been published to NuGet ([#61](https://github.com/nathanpond/n8PDF/issues/61)); until then, build from source ([[Installation]])
-- **Backlog:** lives entirely in [GitHub Issues](https://github.com/nathanpond/n8PDF/issues). The security register from the project's own audits — over a hundred findings — is **fully closed**, each fix carrying its attack as a test ([[Security]]); what remains open is chart features, static-analysis CI, and the NuGet release
+- **Package:** `n8PDF` — the release pipeline is proven (a rehearsal at v0.1.0 ran green) and packs on every release tag, but the package has not yet been published to NuGet ([#61](https://github.com/nathanpond/n8PDF/issues/61)); until then, build from source ([[Installation]])
+- **Backlog:** lives entirely in [GitHub Issues](https://github.com/nathanpond/n8PDF/issues). The security register from the project's own audits — over a hundred findings — is **fully closed**, each fix carrying its attack as a test ([[Security]]); what remains open is the NuGet release ([#61](https://github.com/nathanpond/n8PDF/issues/61)) — the chart features, the 3-D chart family, and the static-analysis CI layer have all since landed

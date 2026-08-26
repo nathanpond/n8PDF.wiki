@@ -55,7 +55,7 @@ With the catalogued findings closed, the fuzzing issue ([#71](https://github.com
 
 [The live `security` label](https://github.com/nathanpond/n8PDF/issues?q=is%3Aissue+label%3Asecurity+is%3Aopen) is the truth when this page and it disagree. As of August 2026 it is **empty**: all 107 filed findings are closed — from the two criticals (crafted documents killing the process via stack overflow) through the highs (memory exhaustion, hangs), the mediums (aborted conversions, malformed output) and down through the lows — every severity label in the tracker now sits only on closed issues.
 
-Closed does not mean finished. What "closed" claims is precisely this: every attack the project's own audits found has a fix and a test that builds the attack. It does not claim nobody will find another — the fuzzer hunts for exactly that, and the next planned layer is static analysis in CI (Semgrep, with custom threat-model rules — epic [#228](https://github.com/nathanpond/n8PDF/issues/228)).
+Closed does not mean finished. What "closed" claims is precisely this: every attack the project's own audits found has a fix and a test that builds the attack. It does not claim nobody will find another — the fuzzer hunts for exactly that, and static analysis now runs in CI too — Semgrep with custom threat-model rules, advisory to code scanning with a diff-aware gate on new high/critical findings (epic [#228](https://github.com/nathanpond/n8PDF/issues/228), closed).
 
 ## Guidance for callers
 
