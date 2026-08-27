@@ -1,6 +1,6 @@
 # n8PDF
 
-> ⚠️ **Alpha software.** n8PDF is in alpha testing: do not use it in production. The security register from the project's own audits is now fully closed and a fuzzer runs on every push, but nothing has shipped yet — see [[Prerelease Considerations]].
+> ⚠️ **Early — `0.1.x`.** n8PDF is [published on NuGet](https://www.nuget.org/packages/n8PDF) and hardened — the security register is closed, fuzzers run on every push, and releases carry verifiable build provenance — but it is **pre-1.0**: little exposure in the wild yet, and an API not frozen until `v1.0.0`. See [[Prerelease Considerations]].
 
 **n8PDF converts `.docx` to PDF, written from scratch.** No third-party DOCX or PDF library, no headless Word, no LibreOffice, no browser engine, no sidecar service or container. A consumer adds one assembly reference and calls one method:
 
@@ -16,7 +16,7 @@ What sets it apart is *how* it matches Word: every layout rule that could not be
 
 | Page | What it covers |
 |---|---|
-| [[Prerelease Considerations]] | ⚠️ Alpha status: why not production yet, and the posture for untrusted documents |
+| [[Prerelease Considerations]] | ⚠️ What `0.1.x` / pre-1.0 means, and the posture for untrusted documents |
 | [[Installation]] | Requirements, getting the library, your first conversion, the options |
 | [[The API]] | The eight public types — the whole of what a version promises |
 | [[Promises]] | Zero dependencies, the frozen surface, warnings-as-errors, deterministic output |
@@ -33,5 +33,5 @@ What sets it apart is *how* it matches Word: every layout rule that could not be
 
 - **License:** MIT
 - **Target:** .NET 10 (`net10.0`), one shipping library
-- **Package:** `n8PDF` — the release pipeline is proven (a rehearsal at v0.1.0 ran green) and packs on every release tag, but the package has not yet been published to NuGet ([#61](https://github.com/nathanpond/n8PDF/issues/61)); until then, build from source ([[Installation]])
-- **Backlog:** lives entirely in [GitHub Issues](https://github.com/nathanpond/n8PDF/issues). The security register from the project's own audits — over a hundred findings — is **fully closed**, each fix carrying its attack as a test ([[Security]]); what remains open is the NuGet release ([#61](https://github.com/nathanpond/n8PDF/issues/61)) — the chart features, the 3-D chart family, and the static-analysis CI layer have all since landed
+- **Package:** [`n8PDF` on NuGet](https://www.nuget.org/packages/n8PDF), latest `0.1.1` — `dotnet add package n8PDF`. Published via **trusted publishing** (OIDC from CI, no stored key) and carrying a verifiable **SLSA build-provenance** attestation ([[Installation]])
+- **Backlog:** lives entirely in [GitHub Issues](https://github.com/nathanpond/n8PDF/issues). The security register from the project's own audits — over a hundred findings — is **fully closed**, each fix carrying its attack as a test ([[Security]]). Since then the structural-hardening epic (checked arithmetic, CodeQL + Semgrep, property/coverage-guided/continuous/differential fuzzing, threat model, supply-chain hardening, provenance) and the NuGet release have all landed, and the backlog is currently clear
