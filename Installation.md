@@ -9,11 +9,13 @@ There is no native code, no external process, and no service to stand up. The as
 
 ## Getting the library
 
-**NuGet (pending).** The package id is `n8PDF` and the release pipeline builds, tests, and packs it (with symbols and XML documentation) on every release tag — but it has not yet been published to NuGet ([#61](https://github.com/nathanpond/n8PDF/issues/61)). Once it is:
+**NuGet.**
 
 ```bash
 dotnet add package n8PDF
 ```
+
+The package carries its symbols and XML documentation, and its origin is verifiable — see [Verifying the package](#verifying-the-package).
 
 **From source (today).**
 
@@ -35,6 +37,26 @@ dotnet pack n8PDF/src/n8PDF -c Release
 ```
 
 Builds are deterministic — the same input builds the same assembly, whoever builds it.
+
+## Verifying the package
+
+n8PDF reads other people's files, so its releases are traceable to the CI that built them.
+
+**Build provenance.** Every release attaches a signed [SLSA build-provenance](https://slsa.dev) attestation that binds the `.nupkg` and `.snupkg` to the exact commit and workflow run that produced them. Download the package — from the [GitHub release](https://github.com/nathanpond/n8PDF/releases), or `nuget install n8PDF -DirectDownload` — and verify it against this repository:
+
+```bash
+gh attestation verify n8PDF.0.1.0.nupkg --repo nathanpond/n8PDF
+```
+
+A pass means the file was built by n8PDF's own `release.yml` and has not been altered since. The attestation is signed with the workflow's own OIDC identity, so the pipeline cannot be impersonated.
+
+**Repository signature.** nuget.org counter-signs every package it accepts, and n8PDF publishes through [NuGet trusted publishing](https://learn.microsoft.com/nuget/nuget-org/trusted-publishing) — an OIDC exchange from CI, with no long-lived key — so the publish itself is tied to this repository and this workflow. The signature shows on the [package page](https://www.nuget.org/packages/n8PDF) and can be inspected locally:
+
+```bash
+dotnet nuget verify n8PDF.0.1.0.nupkg
+```
+
+**Author signing** — a publisher signature from a code-signing certificate — is not applied: it needs a certificate this project does not hold, and the repository signature together with the build-provenance attestation already establish where a package came from. It is the natural next step should the project take on a certificate.
 
 ## First conversion
 
@@ -84,7 +106,7 @@ Registering a file that is not a font throws `FontFormatException`. Keep and reu
 
 ### Converting documents you did not write
 
-> ⚠️ n8PDF is still alpha — unreleased and unexposed to the wild. The audit register of hostile-input findings is fully closed and fuzz-guarded ([[Security]]), but for genuinely untrusted sources, pair the limits below with process isolation as [[Prerelease Considerations]] describes.
+> ⚠️ n8PDF is early — `0.1.0`, freshly published and pre-1.0. The audit register of hostile-input findings is fully closed and fuzz-guarded ([[Security]]), but for genuinely untrusted sources, pair the limits below with process isolation as [[Prerelease Considerations]] describes.
 
 A `.docx` from an untrusted source is attacker-controlled input. Set `Limits` and catch `PackageTooLargeException`:
 
