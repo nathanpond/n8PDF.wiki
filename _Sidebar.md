@@ -11,11 +11,13 @@
 
 *What it does*
 - [[Functionality]]
+- [[Current Scope]]
 - [[Known Gaps]]
 
 *How it works*
 - [[Architecture]]
 - [[Matching Word]]
+- [[Matching Word in Detail]]
 - [[Validation]]
 
 *Contributing*

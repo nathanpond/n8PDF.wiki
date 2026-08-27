@@ -1,6 +1,6 @@
 # Functionality
 
-Everything the converter implements today, by area. This is the reference to check **before calling something missing** — the scope is unusually complete, and several things that have looked like gaps turned out to be implemented with a probe fixture behind them. What is genuinely absent is on [[Known Gaps]].
+Everything the converter implements today, by area. This is the reference to check **before calling something missing** — the scope is unusually complete, and several things that have looked like gaps turned out to be implemented with a probe fixture behind them. What is genuinely absent is on [[Known Gaps]]. For the exhaustive, itemised list, see **[[Current Scope]]**.
 
 ## Text and paragraphs
 

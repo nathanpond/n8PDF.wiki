@@ -1,6 +1,6 @@
 # Matching Word
 
-The project's central claim is not "converts DOCX to PDF" but "**puts things where Word puts them**", and the method behind that claim is what this page describes. The measured rules below are a digest; each one lives in full in the code and its probe fixture, with the type or test that carries it named in its doc comments.
+The project's central claim is not "converts DOCX to PDF" but "**puts things where Word puts them**", and the method behind that claim is what this page describes. The measured rules below are a digest; each one lives in full in the code and its probe fixture, with the type or test that carries it named in its doc comments. The full per-rule detail is collected on **[[Matching Word in Detail]]**.
 
 ## The method
 
