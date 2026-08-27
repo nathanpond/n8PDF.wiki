@@ -33,5 +33,5 @@ What sets it apart is *how* it matches Word: every layout rule that could not be
 
 - **License:** MIT
 - **Target:** .NET 10 (`net10.0`), one shipping library
-- **Package:** [`n8PDF` on NuGet](https://www.nuget.org/packages/n8PDF), latest `0.1.2` — `dotnet add package n8PDF`. Published via **trusted publishing** (OIDC from CI, no stored key) and carrying a verifiable **SLSA build-provenance** attestation ([[Installation]])
+- **Package:** [`n8PDF` on NuGet](https://www.nuget.org/packages/n8PDF), latest `0.1.3` — `dotnet add package n8PDF`. Published via **trusted publishing** (OIDC from CI, no stored key) and carrying a verifiable **SLSA build-provenance** attestation ([[Installation]])
 - **Backlog:** lives entirely in [GitHub Issues](https://github.com/nathanpond/n8PDF/issues). The security register from the project's own audits — over a hundred findings — is **fully closed**, each fix carrying its attack as a test ([[Security]]). Since then the structural-hardening epic (checked arithmetic, CodeQL + Semgrep, property/coverage-guided/continuous/differential fuzzing, threat model, supply-chain hardening, provenance) and the NuGet release have all landed, and the backlog is currently clear

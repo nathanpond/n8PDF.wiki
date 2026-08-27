@@ -28,7 +28,6 @@ These are places where the output differs from Word's on purpose, or where the d
 
 ## Operational gaps
 
-- **Not yet on NuGet** ([#61](https://github.com/nathanpond/n8PDF/issues/61)): the release pipeline is proven — the packaging is verified from a real pack, and a `workflow_dispatch` rehearsal at **v0.1.0** ran green — but it has never published, waiting only on the `NUGET_API_KEY` secret and a tag. It is the one open gap, and the one with a claim to going first: until it runs, none of the rest reaches anybody.
 - **The full Word comparison runs on one machine.** 46 of the 143 comparison fixtures are set in faces Word brings with it; hosted CI skips those and says so out loud. See [[Validation]] before trusting a green hosted CI on anything touching font selection or metrics.
 - **Static analysis runs in CI.** Semgrep runs on every push and PR with custom threat-model rules — advisory findings to code scanning, plus a diff-aware gate that fails a PR on a new high or critical ([#228](https://github.com/nathanpond/n8PDF/issues/228), closed) — alongside the closed audit register and the deterministic fuzzer that runs on every push ([[Security]]).
 
