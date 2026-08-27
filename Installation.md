@@ -42,18 +42,18 @@ Builds are deterministic — the same input builds the same assembly, whoever bu
 
 n8PDF reads other people's files, so its releases are traceable to the CI that built them.
 
-**Build provenance.** Every release attaches a signed [SLSA build-provenance](https://slsa.dev) attestation that binds the `.nupkg` and `.snupkg` to the exact commit and workflow run that produced them. Download the package — from the [GitHub release](https://github.com/nathanpond/n8PDF/releases), or `nuget install n8PDF -DirectDownload` — and verify it against this repository:
+**Build provenance.** Every release attaches a signed [SLSA build-provenance](https://slsa.dev) attestation that binds the `.nupkg` and `.snupkg` to the exact commit and workflow run that produced them. Verify it against the asset on the [GitHub release](https://github.com/nathanpond/n8PDF/releases) — **not** the copy from nuget.org: nuget.org re-signs every package it accepts, which changes the bytes, so the attestation matches the release asset the workflow built, not the file you install.
 
 ```bash
-gh attestation verify n8PDF.0.1.0.nupkg --repo nathanpond/n8PDF
+gh attestation verify n8PDF.0.1.2.nupkg --repo nathanpond/n8PDF   # the file from the GitHub release
 ```
 
-A pass means the file was built by n8PDF's own `release.yml` and has not been altered since. The attestation is signed with the workflow's own OIDC identity, so the pipeline cannot be impersonated.
+A pass means the file was built by n8PDF's own `release.yml` and has not been altered since. The attestation is signed with the workflow's own OIDC identity, so the pipeline cannot be impersonated. It reports the source repository and the tag the release was cut at.
 
-**Repository signature.** nuget.org counter-signs every package it accepts, and n8PDF publishes through [NuGet trusted publishing](https://learn.microsoft.com/nuget/nuget-org/trusted-publishing) — an OIDC exchange from CI, with no long-lived key — so the publish itself is tied to this repository and this workflow. The signature shows on the [package page](https://www.nuget.org/packages/n8PDF) and can be inspected locally:
+**Repository signature.** That re-signing is nuget.org counter-signing every package it accepts with its own repository certificate — and n8PDF publishes through [NuGet trusted publishing](https://learn.microsoft.com/nuget/nuget-org/trusted-publishing) (an OIDC exchange from CI, with no long-lived key), so the publish itself is tied to this repository and this workflow. That signature travels on the copy you install; it shows on the [package page](https://www.nuget.org/packages/n8PDF) and can be inspected locally (the restored package lives under `~/.nuget/packages/n8pdf/<version>/`):
 
 ```bash
-dotnet nuget verify n8PDF.0.1.0.nupkg
+dotnet nuget verify ~/.nuget/packages/n8pdf/0.1.2/n8pdf.0.1.2.nupkg
 ```
 
 **Author signing** — a publisher signature from a code-signing certificate — is not applied: it needs a certificate this project does not hold, and the repository signature together with the build-provenance attestation already establish where a package came from. It is the natural next step should the project take on a certificate.
